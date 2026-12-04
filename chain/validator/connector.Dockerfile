@@ -19,7 +19,7 @@ RUN apt-get update && apt-get install -y \
 RUN ["git", "clone", "-b", "feature/cost-accounted-f1r3node-asi-main-scala", "https://github.com/asi-alliance/asi-chain-client.git"]
 
 WORKDIR /app/asi-chain-client
-RUN ["git", "checkout", "--detach", "3aaaa7e3be8d3a04399cfb7ee4e2425d165df0de"]
+RUN ["git", "checkout", "--detach", "0b7a1c68fb6f71a9fb44784197f0bc71a6902781"]
 RUN ["cargo", "build", "--locked", "--release"]
 WORKDIR /app
 
