@@ -27,13 +27,22 @@ services:
     env_file: !override
       - ./faucet/backend/.env.local
   postgres:
-    volumes:
-      - ../../asi-chain-indexer/migrations/000_comprehensive_initial_schema.sql:/docker-entrypoint-initdb.d/000_comprehensive_initial_schema.sql:ro
+    image: postgres:18.6-alpine
+    volumes: !override
+      - postgres18_data:/var/lib/postgresql
+      - ../../asi-chain-indexer/migrations:/docker-entrypoint-initdb.d:ro
   indexer:
     image: asi-local/indexer:cost-accounted
     build: !override
       context: ../../asi-chain-indexer
       dockerfile: Dockerfile
+      args:
+        NODE_PROTOCOL_PROFILE: ca-canary
+    environment:
+      NODE_PROTOCOL_PROFILE: ca-canary
+      NATIVE_TOKEN_DECIMALS: 8
+  hasura:
+    image: hasura/graphql-engine:v2.51.4
   faucet-frontend:
     image: asi-local/faucet-frontend:cost-accounted
     build: !override
@@ -90,3 +99,5 @@ services:
       - OBSERVER_HOST
       - OBSERVER_GRPC_PORT
       - OBSERVER_HTTP_PORT
+volumes:
+  postgres18_data:

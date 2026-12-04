@@ -19,7 +19,7 @@ networks:
         - subnet: 172.25.0.0/24
 
 x-rnode: &default-rnode
-  image: ${F1R3FLY_RUST_IMAGE:-f1r3flyindustries/f1r3fly-rust:latest}
+  image: ${F1R3FLY_RUST_IMAGE:-asi-canary/node:9593b7277}
   user: root
   networks:
     - asi-chain-network
