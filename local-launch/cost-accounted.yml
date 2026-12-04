@@ -41,8 +41,6 @@ services:
     environment:
       NODE_PROTOCOL_PROFILE: ca-canary
       NATIVE_TOKEN_DECIMALS: 8
-  hasura:
-    image: hasura/graphql-engine:v2.51.4
   faucet-frontend:
     image: asi-local/faucet-frontend:cost-accounted
     build: !override
