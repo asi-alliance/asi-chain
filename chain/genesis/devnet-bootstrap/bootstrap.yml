@@ -1,6 +1,6 @@
 
 x-rnode: &default-rnode
-  image: amamata/asi-scala-node:latest
+  image: ${F1R3FLY_RUST_IMAGE:-asi-canary/node:9593b7277}
   user: root
   networks:
     - devnet
@@ -15,8 +15,9 @@ services:
     command:
       [
         "run",
-        "--host=$BOOTSTRAP_HOST",
-        "-Dlogback.configurationFile=/var/lib/rnode/logback.xml"
+        "--host=$BOOTSTRAP_HOST"
+        # Disabled for the cost-accounted node: the Rust node rejects this JVM argument.
+        # "-Dlogback.configurationFile=/var/lib/rnode/logback.xml"
       ]
     ports:
       - "40400:40400"
